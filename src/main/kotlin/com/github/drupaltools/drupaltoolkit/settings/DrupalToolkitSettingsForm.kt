@@ -59,7 +59,8 @@ class DrupalToolkitSettingsForm(private val settings: DrupalToolkitSettings) {
             "testing" to "Testing Tools",
             "security" to "Security Audit",
             "aiAssistant" to "AI Assistant",
-            "help" to "Help & Onboarding"
+            "help" to "Help & Onboarding",
+            "debug" to "Show Debug Messages"
         )
 
         val builder = FormBuilder.createFormBuilder().addComponent(JBLabel("Features:"))
@@ -177,6 +178,7 @@ class DrupalToolkitSettingsForm(private val settings: DrupalToolkitSettings) {
         this.securityEnabled = other.securityEnabled
         this.aiAssistantEnabled = other.aiAssistantEnabled
         this.helpEnabled = other.helpEnabled
+        this.debugEnabled = other.debugEnabled
         this.gitlabToken = other.gitlabToken
         this.defaultDrupalVersion = other.defaultDrupalVersion
         this.ddevPath = other.ddevPath

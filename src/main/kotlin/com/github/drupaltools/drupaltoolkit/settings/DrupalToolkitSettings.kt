@@ -30,6 +30,7 @@ class DrupalToolkitSettings : PersistentStateComponent<DrupalToolkitSettings.Sta
         var securityEnabled: Boolean = false,
         var aiAssistantEnabled: Boolean = false,
         var helpEnabled: Boolean = true,
+        var debugEnabled: Boolean = false,
 
         // API credentials
         var gitlabToken: String = "",
