@@ -19,7 +19,7 @@ Here is an example of such a project: https://www.drupal.org/project/examples.
 ### Terminology
 
 When we say "project", we mean the Drupal project.
-When we say "D.O."" we mean Drupal.org.
+When we say "D.O." we mean Drupal.org.
 Here are the basic terminology about Drupal maintainers: https://www.drupal.org/docs/develop/managing-a-drupalorg-theme-module-or-distribution-project/maintainership/offering-to-become-a-project-owner-maintainer-or-co-maintainer/terminology
 
 ### Basic features
@@ -52,7 +52,7 @@ Here are the basic terminology about Drupal maintainers: https://www.drupal.org/
 - Working with the code
 	- Ability to connect with git.drupalcode.org and use the API using a GitLab key
 	- Run gitlab CI tests locally
-	- Setup installation and usage of cli tools for code (drush, phpstan, phpunit, phpcs, phpcbf, git hooks, drupalorg)
+	- Setup, installation and usage of cli tools for code (drush, phpstan, phpunit, phpcs, phpcbf, git hooks, drupalorg)
 
 - Help for new maintainers
 	- Onboarding for how to use the plugin
@@ -133,6 +133,13 @@ We should use many of the API features for the plugin.
 - Update status XML: https://www.drupal.org/drupalorg/docs/apis/update-status-xml
 - D.O. API docs: https://api.drupal.org/api/drupal
 
+### Tools for interacting with Drupal.org API
+
+- https://github.com/mglaman/drupalorg-cli
+- https://www.npmjs.com/package/drupal-api-client
+- https://github.com/EclipseGc/drupal-org-api
+- https://github.com/hussainweb/drupal-api-client
+
 ### Other tools for Drupal development
 
 #### D.O. helper modules
@@ -142,10 +149,8 @@ We should use many of the API features for the plugin.
 - https://www.drupal.org/project/dtt
 - https://www.drupal.org/project/automated_testing_kit
 
-#### cli tools
+#### cli tools for GitLab
 
-- https://github.com/mglaman/drupalorg-cli (we can borrow many options from this cli tool)
-- https://git.drupalcode.org/project/dtt
 - glab (https://docs.gitlab.com/cli)
 
 

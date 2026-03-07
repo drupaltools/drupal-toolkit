@@ -32,7 +32,6 @@ class DrupalToolkitSettings : PersistentStateComponent<DrupalToolkitSettings.Sta
         var helpEnabled: Boolean = true,
 
         // API credentials
-        var drupalOrgApiKey: String = "",
         var gitlabToken: String = "",
 
         // Configuration

@@ -22,7 +22,7 @@ class ProjectInfoPanel(
     private val logger = thisLogger()
     private val mainPanel = JPanel(BorderLayout()) as JPanel
     private val contentPanel = JPanel()
-    private val apiClient = DrupalOrgApiClient(settings.state.drupalOrgApiKey)
+    private val apiClient = DrupalOrgApiClient()
 
     init {
         mainPanel.add(JBScrollPane(contentPanel), BorderLayout.CENTER)

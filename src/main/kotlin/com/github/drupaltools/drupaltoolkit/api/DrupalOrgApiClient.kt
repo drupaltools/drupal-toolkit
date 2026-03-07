@@ -7,7 +7,7 @@ import com.intellij.openapi.diagnostic.thisLogger
 import java.net.HttpURLConnection
 import java.net.URL
 
-class DrupalOrgApiClient(private val apiKey: String = "") {
+class DrupalOrgApiClient {
 
     private val logger = thisLogger()
     private val baseUrl = "https://www.drupal.org/api-d7"
@@ -19,9 +19,6 @@ class DrupalOrgApiClient(private val apiKey: String = "") {
             val connection = url.openConnection() as HttpURLConnection
             connection.requestMethod = "GET"
             connection.setRequestProperty("Accept", "application/json")
-            if (apiKey.isNotEmpty()) {
-                connection.setRequestProperty("Api-Key", apiKey)
-            }
 
             val responseCode = connection.responseCode
             if (responseCode == HttpURLConnection.HTTP_OK) {

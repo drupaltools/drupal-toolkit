@@ -18,7 +18,6 @@ class DrupalToolkitSettingsForm(private val settings: DrupalToolkitSettings) {
 
     private val mainPanel: JPanel
     private val featureCheckboxes = mutableMapOf<String, JBCheckBox>()
-    private val apiKeyField = JBPasswordField()
     private val gitlabTokenField = JBPasswordField()
     private val drupalVersionField = JBTextField()
     private val ddevPathField = JBTextField()
@@ -80,10 +79,6 @@ class DrupalToolkitSettingsForm(private val settings: DrupalToolkitSettings) {
     private fun createApiPanel(): JPanel {
         return FormBuilder.createFormBuilder()
             .addComponent(JBLabel("API Configuration:"))
-            .addLabeledComponent(JBLabel("Drupal.org API Key:"), apiKeyField.apply {
-                text = settings.state.drupalOrgApiKey
-                columns = 30
-            })
             .addLabeledComponent(JBLabel("GitLab Token:"), gitlabTokenField.apply {
                 text = settings.state.gitlabToken
                 columns = 30
@@ -134,7 +129,6 @@ class DrupalToolkitSettingsForm(private val settings: DrupalToolkitSettings) {
             settings.setFeatureEnabled(key, checkbox.isSelected)
         }
 
-        settings.state.drupalOrgApiKey = String(apiKeyField.password)
         settings.state.gitlabToken = String(gitlabTokenField.password)
         settings.state.defaultDrupalVersion = drupalVersionField.text
         settings.state.ddevPath = ddevPathField.text
@@ -183,7 +177,6 @@ class DrupalToolkitSettingsForm(private val settings: DrupalToolkitSettings) {
         this.securityEnabled = other.securityEnabled
         this.aiAssistantEnabled = other.aiAssistantEnabled
         this.helpEnabled = other.helpEnabled
-        this.drupalOrgApiKey = other.drupalOrgApiKey
         this.gitlabToken = other.gitlabToken
         this.defaultDrupalVersion = other.defaultDrupalVersion
         this.ddevPath = other.ddevPath

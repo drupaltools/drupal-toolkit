@@ -35,7 +35,7 @@ class IssuesPanel(
     private val logger = thisLogger()
     private val mainPanel = JPanel(BorderLayout()) as JPanel
     private val contentPanel = JPanel(BorderLayout())
-    private val apiClient = DrupalOrgApiClient(settings.state.drupalOrgApiKey)
+    private val apiClient = DrupalOrgApiClient()
     private val patchDownloader = PatchDownloader(project)
     private val gitService = GitService(project)
     private val ddevService = DdevService(project)
