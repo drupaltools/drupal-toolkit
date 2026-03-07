@@ -1,8 +1,8 @@
 package com.github.drupaltools.drupaltoolkit.settings
 
 import com.intellij.openapi.components.PersistentStateComponent
-import com.intellij.openapi.components.State
 import com.intellij.openapi.components.Service
+import com.intellij.openapi.components.State
 import com.intellij.openapi.components.Storage
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.components.ServiceManager
@@ -11,6 +11,7 @@ import com.intellij.openapi.components.ServiceManager
  * Settings state for the Drupal Toolkit plugin.
  * Stores user preferences and feature toggles.
  */
+@Service(Service.Level.PROJECT)
 @State(
     name = "DrupalToolkitSettings",
     storages = [Storage("drupal-toolkit-settings.xml")]

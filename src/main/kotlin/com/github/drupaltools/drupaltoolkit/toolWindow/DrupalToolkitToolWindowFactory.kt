@@ -27,7 +27,10 @@ class DrupalToolkitToolWindowFactory : ToolWindowFactory {
         logger.info("Creating Drupal Toolkit tool window")
 
         val settings = DrupalToolkitSettings.getInstance(project)
+        logger.info("Settings loaded - projectDetection: ${settings.state.projectDetectionEnabled}, projectInfo: ${settings.state.projectInfoEnabled}, help: ${settings.state.helpEnabled}")
+        
         val currentProject = projectDetector.detectProject(project)
+        logger.info("Project detected: ${currentProject?.machineName ?: "null"}")
 
         val toolWindowPanel = DrupalToolkitToolWindow(toolWindow, project, settings, currentProject)
         val content = ContentFactory.getInstance().createContent(toolWindowPanel.getContent(), "Drupal Toolkit", false)
@@ -52,44 +55,52 @@ class DrupalToolkitToolWindow(
     fun getContent(): JPanel {
         val mainPanel = JBPanel<JBPanel<*>>()
 
+        logger.info("Building tabs - projectDetection: ${settings.state.projectDetectionEnabled}, projectInfo: ${settings.state.projectInfoEnabled}, issues: ${settings.state.issuesEnabled}, help: ${settings.state.helpEnabled}")
+
         // Project Info Tab
         if (settings.state.projectDetectionEnabled || settings.state.projectInfoEnabled) {
+            logger.info("Adding Project tab")
             tabbedPane.addTab("Project", createProjectPanel())
         }
 
         // Issues Tab
         if (settings.state.issuesEnabled) {
+            logger.info("Adding Issues tab")
             tabbedPane.addTab("Issues", createIssuesPanel())
         }
 
         // Git Tab
         if (settings.state.gitlabEnabled) {
+            logger.info("Adding Git tab")
             tabbedPane.addTab("Git", createGitPanel())
         }
 
         // Validation Tab
         if (settings.state.validationEnabled) {
+            logger.info("Adding Validation tab")
             tabbedPane.addTab("Validation", createValidationPanel())
         }
 
         if (settings.state.ddevEnabled) {
+            logger.info("Adding Ddev tab")
             tabbedPane.addTab("Ddev", createDdevPanel())
         }
 
         // Testing Tab
         if (settings.state.testingEnabled) {
+            logger.info("Adding Testing tab")
             tabbedPane.addTab("Testing", createTestingPanel())
         }
 
         // Security Tab
         if (settings.state.securityEnabled) {
+            logger.info("Adding Security tab")
             tabbedPane.addTab("Security", createSecurityPanel())
         }
 
-        // Help Tab
-        if (settings.state.helpEnabled) {
-            tabbedPane.addTab("Help", createHelpPanel())
-        }
+        // Help Tab - always show as fallback
+        logger.info("Adding Help tab, helpEnabled=${settings.state.helpEnabled}")
+        tabbedPane.addTab("Help", createHelpPanel())
 
         mainPanel.add(tabbedPane)
         return mainPanel

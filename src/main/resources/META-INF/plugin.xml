@@ -22,4 +22,6 @@
         <!-- Settings -->
         <applicationConfigurable instance="com.github.drupaltools.drupaltoolkit.settings.DrupalToolkitConfigurable" />
     </extensions>
+
+    <projectService serviceInterface="com.github.drupaltools.drupaltoolkit.settings.DrupalToolkitSettings" serviceImplementation="com.github.drupaltools.drupaltoolkit.settings.DrupalToolkitSettings" />
 </idea-plugin>

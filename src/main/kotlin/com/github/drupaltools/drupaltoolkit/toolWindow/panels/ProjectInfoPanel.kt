@@ -11,7 +11,9 @@ import com.intellij.ui.components.JBScrollPane
 import com.intellij.util.ui.FormBuilder
 import java.awt.BorderLayout
 import javax.swing.JPanel
+import javax.swing.JTextPane
 import javax.swing.SwingUtilities
+import javax.swing.text.html.HTMLDocument
 
 class ProjectInfoPanel(
     private val project: Project,
@@ -33,24 +35,24 @@ class ProjectInfoPanel(
 
     private fun loadProjectInfo() {
         if (currentProject == null) {
-            contentPanel.add(JBLabel("<html><b>No Drupal project detected</b><br>Open a Drupal project to see information.</html>"))
+            contentPanel.add(createSelectableLabel("<html><b>No Drupal project detected</b><br>Open a Drupal project to see information.</html>"))
             return
         }
 
         if (!settings.state.projectInfoEnabled) {
-            contentPanel.add(JBLabel("Project Information is disabled. Enable it in Settings."))
+            contentPanel.add(createSelectableLabel("Project Information is disabled. Enable it in Settings."))
             return
         }
 
         val builder = FormBuilder.createFormBuilder()
-            .addComponent(JBLabel("<html><h2>${currentProject.machineName}</h2></html>"))
-            .addComponent(JBLabel("<b>Type:</b> ${currentProject.projectType}"))
-            .addComponent(JBLabel("<b>Version:</b> ${currentProject.version ?: "Unknown"}"))
-            .addComponent(JBLabel("<b>Contrib:</b> ${if (currentProject.isContrib) "Yes" else "No"}"))
-            .addComponent(JBLabel("<b>GitLab:</b> <a href='${currentProject.gitlabProjectUrl}'>${currentProject.gitlabProjectUrl}</a>"))
+            .addComponent(createSelectableLabel("<html><h2>${currentProject.machineName}</h2></html>"))
+            .addComponent(createSelectableLabel("<b>Type:</b> ${currentProject.projectType}"))
+            .addComponent(createSelectableLabel("<b>Version:</b> ${currentProject.version ?: "Unknown"}"))
+            .addComponent(createSelectableLabel("<b>Contrib:</b> ${if (currentProject.isContrib) "Yes" else "No"}"))
+            .addComponent(createSelectableLabel("<b>GitLab:</b> <a href='${currentProject.gitlabProjectUrl}'>${currentProject.gitlabProjectUrl}</a>"))
 
         if (currentProject.isContrib) {
-            builder.addComponent(JBLabel("<br><b>Loading Drupal.org info...</b>"))
+            builder.addComponent(createSelectableLabel("<br><b>Loading Drupal.org info...</b>"))
 
             Thread {
                 val projectInfo = apiClient.getProjectInfo(currentProject.machineName)
@@ -58,7 +60,7 @@ class ProjectInfoPanel(
                     if (projectInfo != null) {
                         addProjectDetails(builder, projectInfo)
                     } else {
-                        builder.addComponent(JBLabel("<br>Could not load project info from Drupal.org"))
+                        builder.addComponent(createSelectableLabel("<br>Could not load project info from Drupal.org"))
                     }
                 }
             }.start()
@@ -67,20 +69,36 @@ class ProjectInfoPanel(
         contentPanel.add(builder.panel)
     }
 
+    private fun createSelectableLabel(htmlContent: String): JTextPane {
+        val textPane = JTextPane().apply {
+            isEditable = false
+            isFocusable = false
+            contentType = "text/html"
+            text = htmlContent
+            putClientProperty("JTextPane.style", "label")
+            background = javax.swing.UIManager.getColor("Label.background") ?: java.awt.Color(255, 255, 255)
+            foreground = javax.swing.UIManager.getColor("Label.foreground") ?: java.awt.Color(0, 0, 0)
+            border = null
+            margin = java.awt.Insets(0, 0, 0, 0)
+            (document as? HTMLDocument)?.styleSheet?.addRule("body { word-wrap: break-word; white-space: normal; }")
+        }
+        return textPane
+    }
+
     private fun addProjectDetails(builder: FormBuilder, info: DrupalOrgApiClient.ProjectInfo) {
-        val detailsPanel = builder.addComponent(JBLabel("<br><h3>Statistics from Drupal.org</h3>")).panel
+        builder.addComponent(createSelectableLabel("<br><h3>Statistics from Drupal.org</h3>"))
 
         val statsBuilder = FormBuilder.createFormBuilder()
-            .addComponent(JBLabel("<b>Title:</b> ${info.title}"))
-            .addComponent(JBLabel("<b>NID:</b> ${info.nid}"))
-            .addComponent(JBLabel("<b>Current Version:</b> ${info.version ?: "N/A"}"))
-            .addComponent(JBLabel("<b>Core Compatibility:</b> ${info.coreCompatibility ?: "N/A"}"))
-            .addComponent(JBLabel("<b>Installations:</b> ${info.installCount}"))
-            .addComponent(JBLabel("<b>Maintenance:</b> ${info.maintenanceStatus ?: "N/A"}"))
-            .addComponent(JBLabel("<b>Development:</b> ${info.developmentStatus ?: "N/A"}"))
+            .addComponent(createSelectableLabel("<b>Title:</b> ${info.title}"))
+            .addComponent(createSelectableLabel("<b>NID:</b> ${info.nid}"))
+            .addComponent(createSelectableLabel("<b>Current Version:</b> ${info.version ?: "N/A"}"))
+            .addComponent(createSelectableLabel("<b>Core Compatibility:</b> ${info.coreCompatibility ?: "N/A"}"))
+            .addComponent(createSelectableLabel("<b>Installations:</b> ${info.installCount}"))
+            .addComponent(createSelectableLabel("<b>Maintenance:</b> ${info.maintenanceStatus ?: "N/A"}"))
+            .addComponent(createSelectableLabel("<b>Development:</b> ${info.developmentStatus ?: "N/A"}"))
 
         if (info.gitUrl.isNotEmpty()) {
-            statsBuilder.addComponent(JBLabel("<b>Git URL:</b> <a href='${info.gitUrl}'>${info.gitUrl}</a>"))
+            statsBuilder.addComponent(createSelectableLabel("<b>Git URL:</b> <a href='${info.gitUrl}'>${info.gitUrl}</a>"))
         }
 
         contentPanel.removeAll()
