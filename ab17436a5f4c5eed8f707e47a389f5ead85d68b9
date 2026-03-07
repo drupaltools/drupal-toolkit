@@ -1,0 +1,29 @@
+src/main/kotlin/com/github/drupaltools/drupaltoolkit/toolWindow/panels/ProjectInfoPanel.kt
+  37569aa723185f5b 14,16,38,43,48-52,55,63,72-85,89,92-98,101
+src/main/resources/META-INF/plugin.xml
+  37569aa723185f5b 25-26
+src/main/kotlin/com/github/drupaltools/drupaltoolkit/settings/DrupalToolkitSettings.kt
+  37569aa723185f5b 5,14
+src/main/kotlin/com/github/drupaltools/drupaltoolkit/toolWindow/DrupalToolkitToolWindowFactory.kt
+  37569aa723185f5b 30-31,33,58-59,62,68,74,80,85,91,97,101-102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.8",
+  "base_commit_sha": "ab17436a5f4c5eed8f707e47a389f5ead85d68b9",
+  "prompts": {
+    "37569aa723185f5b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_335cbec80ffeHr1hlOgC12XqLr",
+        "model": "opencode/minimax-m2.5"
+      },
+      "human_author": "Theodoros Ploumis <me@theodorosploumis.com>",
+      "messages": [],
+      "total_additions": 92,
+      "total_deletions": 60,
+      "accepted_lines": 58,
+      "overriden_lines": 0
+    }
+  }
+}
