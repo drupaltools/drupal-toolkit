@@ -1,0 +1,27 @@
+src/main/kotlin/com/github/drupaltools/drupaltoolkit/toolWindow/panels/ProjectInfoPanel.kt
+  a0f6dd8b6e20f9da 25
+src/main/kotlin/com/github/drupaltools/drupaltoolkit/toolWindow/panels/IssuesPanel.kt
+  a0f6dd8b6e20f9da 38
+src/main/kotlin/com/github/drupaltools/drupaltoolkit/api/DrupalOrgApiClient.kt
+  a0f6dd8b6e20f9da 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.8",
+  "base_commit_sha": "3ccf5a8a306bc63f8343fe1a30e971af49c53159",
+  "prompts": {
+    "a0f6dd8b6e20f9da": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_336a25a3dffe6F0d6Jv5AvSSAr",
+        "model": "opencode/big-pickle"
+      },
+      "human_author": "Theodoros Ploumis <me@theodorosploumis.com>",
+      "messages": [],
+      "total_additions": 3,
+      "total_deletions": 14,
+      "accepted_lines": 3,
+      "overriden_lines": 0
+    }
+  }
+}
