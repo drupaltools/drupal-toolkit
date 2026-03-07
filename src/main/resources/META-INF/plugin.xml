@@ -1,15 +1,25 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <id>com.github.theodorosploumis.drupaltoolkit</id>
-    <name>drupal-toolkit</name>
-    <vendor>theodorosploumis</vendor>
+    <id>com.github.drupaltools.drupaltoolkit</id>
+    <name>Drupal Toolkit</name>
+    <vendor>drupaltools</vendor>
+    <description>IntelliJ Platform plugin for Drupal project maintainers</description>
+    <version>1.0.0</version>
+
+    <resource-bundle>messages.MyBundle</resource-bundle>
+
+    <!-- Plugin icon -->
+    <icon>icons/pluginIcon.svg</icon>
 
     <depends>com.intellij.modules.platform</depends>
 
     <resource-bundle>messages.MyBundle</resource-bundle>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.theodorosploumis.drupaltoolkit.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.theodorosploumis.drupaltoolkit.startup.MyProjectActivity" />
+        <!-- Tool Window -->
+        <toolWindow factoryClass="com.github.drupaltools.drupaltoolkit.toolWindow.DrupalToolkitToolWindowFactory" id="Drupal Toolkit"/>
+        
+        <!-- Settings -->
+        <applicationConfigurable instance="com.github.drupaltools.drupaltoolkit.settings.DrupalToolkitConfigurable" />
     </extensions>
 </idea-plugin>

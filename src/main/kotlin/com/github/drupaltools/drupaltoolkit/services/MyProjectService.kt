@@ -1,9 +1,9 @@
-package com.github.theodorosploumis.drupaltoolkit.services
+package com.github.drupaltools.drupaltoolkit.services
 
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.project.Project
-import com.github.theodorosploumis.drupaltoolkit.MyBundle
+import com.github.drupaltools.drupaltoolkit.MyBundle
 
 @Service(Service.Level.PROJECT)
 class MyProjectService(project: Project) {

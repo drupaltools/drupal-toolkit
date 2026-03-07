@@ -1,4 +1,4 @@
-package com.github.theodorosploumis.drupaltoolkit
+package com.github.drupaltools.drupaltoolkit
 
 import com.intellij.DynamicBundle
 import org.jetbrains.annotations.NonNls

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Background circle -->
+  <circle cx="128" cy="128" r="120" fill="#0678BE"/>
+  
+  <!-- Drupal drop shape -->
+  <path d="M128 40 
+           C128 40 60 100 60 150 
+           C60 190 90 220 128 220 
+           C166 220 196 190 196 150 
+           C196 100 128 40 128 40 Z" 
+        fill="#FFFFFF"/>
+  
+  <!-- Inner drop detail -->
+  <path d="M128 70 
+           C128 70 85 115 85 150 
+           C85 175 105 195 128 195 
+           C151 195 171 175 171 150 
+           C171 115 128 70 128 70 Z" 
+        fill="#0678BE"/>
+  
+  <!-- D letter -->
+  <text x="128" y="160" 
+        font-family="Arial, sans-serif" 
+        font-size="80" 
+        font-weight="bold" 
+        fill="#FFFFFF" 
+        text-anchor="middle">D</text>
+</svg>

@@ -1,4 +1,4 @@
-package com.github.theodorosploumis.drupaltoolkit.startup
+package com.github.drupaltools.drupaltoolkit.startup
 
 import com.intellij.openapi.diagnostic.thisLogger
 import com.intellij.openapi.project.Project
