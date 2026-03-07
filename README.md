@@ -4,6 +4,7 @@ IntelliJ Platform Plugin for Drupal Project Maintainers
 
 [![JetBrains Plugins](https://img.shields.io/jetbrains/plugin/v/?style=flat)](https://plugins.jetbrains.com/plugin/)
 [![License](https://img.shields.io/github/license/drupaltools/drupal-toolkit)](LICENSE)
+[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](LICENSE)
 
 <!-- Plugin description -->
 
@@ -137,4 +138,3 @@ Contributions are welcome! Please read our [contributing guidelines](CONTRIBUTIN
 
 - [GitHub Repository](https://github.com/drupaltools/drupal-toolkit)
 - [Issue Tracker](https://github.com/drupaltools/drupal-toolkit/issues)
-- [Drupal.org Project](https://www.drupal.org/project/drupal-toolkit)
