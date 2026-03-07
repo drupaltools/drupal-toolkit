@@ -1,0 +1,54 @@
+AGENTS.md
+  a0f6dd8b6e20f9da 49
+  d1d8b9c21646a012 1-48,50-167
+build.gradle.kts
+  a0f6dd8b6e20f9da 37-40
+gradle.properties
+  a0f6dd8b6e20f9da 3
+.agents/IMPLEMENTATION_PLAN.md
+  a0f6dd8b6e20f9da 1-5,7-427,429-550
+src/test/testData/detector/composer.json
+  a0f6dd8b6e20f9da 2-3,5,11-12
+README.md
+  a0f6dd8b6e20f9da 1,5-6,10,12,14-22,27-31,33,35-38,40-112,114-121,123,125-126,128,130,132,134,136,138-140
+  d1d8b9c21646a012 2-4,13,32,34,39
+gradle/libs.versions.toml
+  a0f6dd8b6e20f9da 5-6,18-19
+src/main/resources/META-INF/plugin.xml
+  a0f6dd8b6e20f9da 3-12,19-23
+src/main/resources/icons/pluginIcon.svg
+  a0f6dd8b6e20f9da 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.1.8",
+  "base_commit_sha": "aebccf20b885e8dc2860a237ee570007b1cb68ae",
+  "prompts": {
+    "a0f6dd8b6e20f9da": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_336a25a3dffe6F0d6Jv5AvSSAr",
+        "model": "opencode/big-pickle"
+      },
+      "human_author": "Theodoros Ploumis <me@theodorosploumis.com>",
+      "messages": [],
+      "total_additions": 4057,
+      "total_deletions": 558,
+      "accepted_lines": 3547,
+      "overriden_lines": 48
+    },
+    "d1d8b9c21646a012": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_3373c290affet6UyCJvSWu8ZXu",
+        "model": "opencode/big-pickle"
+      },
+      "human_author": "Theodoros Ploumis <me@theodorosploumis.com>",
+      "messages": [],
+      "total_additions": 180,
+      "total_deletions": 0,
+      "accepted_lines": 175,
+      "overriden_lines": 0
+    }
+  }
+}
